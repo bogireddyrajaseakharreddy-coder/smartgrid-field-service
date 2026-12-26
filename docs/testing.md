@@ -28,9 +28,10 @@ Last run, 26 December 2026: 25 tests, all passed. Coverage by class is 77% to 10
 
 One full job: simulated reading, live alert, approval, booking, parts, checklist, draft summary, completion, stock and dashboard.
 
+The REST endpoint, over real HTTP on 26 December 2026: `scripts/sensor_simulator.py` sent rising temperatures for one transformer. The first reading over the high limit raised an alert and created one job about 3 seconds after it was stored.
+
 ## Not tested
 
-- The endpoint over real HTTP. The tests call it inside Salesforce.
 - A real language model, including photo checks.
 - The daily timer itself. The Apex action it calls is tested, but Apex tests cannot start a scheduled flow.
 - Load. The API takes at most 100 readings in one call.
