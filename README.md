@@ -1,18 +1,10 @@
-<p align="center">
-  <img src="docs/images/banner.png" alt="SmartGrid Field Service. From sensor alert to finished repair, on Salesforce, with a person making every key decision." width="100%">
-</p>
+# SmartGrid Field Service
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Salesforce-API%2065.0-0b6b62" alt="Salesforce API 65.0">
-  <img src="https://img.shields.io/badge/Apex-classes%20and%20triggers-0b6b62" alt="Apex">
-  <img src="https://img.shields.io/badge/UI-Lightning%20Web%20Components-0b6b62" alt="Lightning Web Components">
-  <img src="https://img.shields.io/badge/Apex%20tests-25%20passing-0b6b62" alt="25 Apex tests passing">
-  <img src="https://img.shields.io/badge/status-prototype-b84300" alt="Status: prototype">
-</p>
+From sensor alert to finished repair, on Salesforce, with a person making every key decision.
 
 A transformer starts to overheat. Within seconds, Salesforce scores the risk, raises an alert, opens a job and ranks the technicians who can fix it. A dispatcher approves, a technician does the repair, and the app drafts the summary for review.
 
-SmartGrid Field Service is a working prototype for a made-up utilities company. It uses real Salesforce Field Service objects and made-up data.
+SmartGrid Field Service is a working prototype for a made-up utilities company. It uses real Salesforce Field Service objects and made-up data. All 25 Apex tests pass.
 
 ## Watch the demo
 
@@ -27,14 +19,14 @@ SmartGrid Field Service is a working prototype for a made-up utilities company. 
 
 | Step | How it works |
 |---|---|
-| **Listens to sensors** | A secured REST endpoint checks each reading and safely ignores repeats. |
-| **Explains risk** | A score from 0 to 100, with the reason for every point. |
-| **Alerts live** | A platform event updates the control tower without a refresh. |
-| **Ranks technicians** | Skill, territory, availability, workload and travel, each one explained. |
-| **Holds the parts** | Reserves stock for the job and flags shortages. It never places an order. |
-| **Puts safety first** | Work cannot start until five fixed safety checks are done. |
-| **Drafts the paperwork** | Summaries and customer updates use only recorded facts. Nothing is sent automatically. |
-| **Keeps a record** | Every suggestion is logged with the person's decision. |
+| Listens to sensors | A secured REST endpoint checks each reading and safely ignores repeats. |
+| Explains risk | A score from 0 to 100, with the reason for every point. |
+| Alerts live | A platform event updates the control tower without a refresh. |
+| Ranks technicians | Skill, territory, availability, workload and travel, each one explained. |
+| Holds the parts | Reserves stock for the job and flags shortages. It never places an order. |
+| Puts safety first | Work cannot start until five fixed safety checks are done. |
+| Drafts the paperwork | Summaries and customer updates use only recorded facts. Nothing is sent automatically. |
+| Keeps a record | Every suggestion is logged with the person's decision. |
 
 ## Architecture
 

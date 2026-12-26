@@ -5,6 +5,7 @@
 ## Classes and records
 
 ```mermaid
+%%{init: {"theme":"neutral"}}%%
 flowchart TB
   S[Sensor simulator] -->|OAuth, JSON| API[SG_ReadingApi]
   B[Simulate button] --> RS
