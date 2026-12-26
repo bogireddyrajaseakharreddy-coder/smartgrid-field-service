@@ -2,7 +2,7 @@
 
 Use an asset that has only normal readings, such as Transformer T2 Dalmarnock (`TX-GLA-002`). One that is already High Risk may not raise a new alert.
 
-A [recorded version](video/smartgrid-demo.mp4) is also available.
+A [recorded version](https://cdn.jsdelivr.net/gh/bogireddyrajaseakharreddy-coder/smartgrid-field-service@871a85c/docs/video/smartgrid-demo.mp4) is also available.
 
 | Minute | Show | Say |
 |---|---|---|

@@ -17,10 +17,10 @@ SmartGrid Field Service is a working prototype for a made-up utilities company. 
 ## Watch the demo
 
 <p align="center">
-  <a href="docs/video/smartgrid-demo.mp4"><img src="docs/images/demo.gif" alt="Preview of the demo: a simulated sensor reading becomes a live alert, a ranked technician list and a finished job" width="85%"></a>
+  <a href="https://cdn.jsdelivr.net/gh/bogireddyrajaseakharreddy-coder/smartgrid-field-service@871a85c/docs/video/smartgrid-demo.mp4"><img src="docs/images/demo.gif" alt="Preview of the demo: a simulated sensor reading becomes a live alert, a ranked technician list and a finished job" width="85%"></a>
 </p>
 
-<p align="center"><b><a href="docs/video/smartgrid-demo.mp4">Play the full video</a></b> (3 minutes, with sound and captions)<br>
+<p align="center"><b><a href="https://cdn.jsdelivr.net/gh/bogireddyrajaseakharreddy-coder/smartgrid-field-service@871a85c/docs/video/smartgrid-demo.mp4">Play the full video</a></b> (3 minutes, with sound and captions)<br>
 <sub>Built from screens of the working app. The narration is an AI version of my own voice.</sub></p>
 
 ## What it does
