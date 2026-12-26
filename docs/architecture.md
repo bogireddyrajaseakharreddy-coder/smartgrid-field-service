@@ -1,5 +1,9 @@
 # Architecture
 
+![Architecture in four stages](images/architecture.png)
+
+## Classes and records
+
 ```mermaid
 flowchart TB
   S[Sensor simulator] -->|OAuth, JSON| API[SG_ReadingApi]

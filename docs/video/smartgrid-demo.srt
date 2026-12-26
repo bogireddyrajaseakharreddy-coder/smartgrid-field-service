@@ -1,0 +1,120 @@
+1
+00:00:00,900 --> 00:00:07,601
+SmartGrid Field Service is a prototype, built on Salesforce, for teams who look after electrical equipment.
+
+2
+00:00:07,950 --> 00:00:14,343
+In the next few minutes, one sensor reading becomes a finished repair job. All the data is made up.
+
+3
+00:00:16,449 --> 00:00:24,357
+This is Transformer T1, at a pumping station in Govan. On the left are its sensor readings, with the warning, high and critical limits.
+
+4
+00:00:24,707 --> 00:00:30,256
+On the right is a calculated health score. It is 32, so the transformer is healthy.
+
+5
+00:00:30,606 --> 00:00:32,773
+Raw readings and scores are stored separately.
+
+6
+00:00:34,116 --> 00:00:38,434
+The dispatcher works in the control tower. Right now, there are no open jobs.
+
+7
+00:00:40,349 --> 00:00:48,131
+Let's simulate a sensor. We send a temperature of 94 degrees, through the same service that the REST endpoint uses.
+
+8
+00:00:50,016 --> 00:00:57,901
+A few seconds later, the screen updates by itself. The score has jumped to 80, which is high risk, and there is a live alert.
+
+9
+00:00:58,251 --> 00:01:04,393
+Behind the scenes, a platform event opened a case, and a flow created this work order.
+
+10
+00:01:06,283 --> 00:01:11,864
+The app suggests what is wrong and how urgent it is, with its reasons and its confidence.
+
+11
+00:01:12,214 --> 00:01:16,671
+By default this comes from transparent rules, not a language model.
+
+12
+00:01:17,021 --> 00:01:20,397
+A person always decides. Here, the dispatcher approves.
+
+13
+00:01:22,283 --> 00:01:28,229
+Next, the technicians are ranked. Alan has the right skill, works in this area, and is free first.
+
+14
+00:01:28,579 --> 00:01:34,266
+Every score is explained. Choosing someone else needs a reason, and each decision is logged.
+
+15
+00:01:36,149 --> 00:01:41,780
+Alan is booked for Monday at eight. The job needs a fan and some oil, so we reserve them.
+
+16
+00:01:43,683 --> 00:01:47,238
+These parts are now held for this job. Then we dispatch it.
+
+17
+00:01:49,149 --> 00:01:51,611
+The technician sees the job in the workbench.
+
+18
+00:01:53,516 --> 00:01:57,390
+Safety comes first. Work cannot start until every check is done.
+
+19
+00:01:57,740 --> 00:02:01,266
+These checks are fixed text. They never come from AI.
+
+20
+00:02:02,616 --> 00:02:04,988
+With all five ticked, the job can start.
+
+21
+00:02:06,883 --> 00:02:09,374
+After the repair, the technician writes short notes.
+
+22
+00:02:10,716 --> 00:02:12,974
+Then they ask for a draft summary.
+
+23
+00:02:14,883 --> 00:02:21,079
+The draft uses only those notes and the job record. Nothing is saved until a person approves it.
+
+24
+00:02:22,983 --> 00:02:24,776
+The technician completes the job.
+
+25
+00:02:26,683 --> 00:02:32,471
+The dispatcher closes it. The parts have left the stock, and the job finished within its target time.
+
+26
+00:02:33,816 --> 00:02:42,612
+Finally, the management dashboard. These figures come from only three demo jobs, so they show that the workflow runs, not how well it performs.
+
+27
+00:02:42,962 --> 00:02:45,249
+Where nothing has been measured, it says so.
+
+28
+00:02:45,599 --> 00:02:50,301
+It also counts how often people approve, edit or reject the suggestions.
+
+29
+00:02:52,000 --> 00:02:59,689
+What you saw runs on Apex, Lightning web components, flows and platform events, with 25 automated tests.
+
+30
+00:03:00,039 --> 00:03:03,920
+The code and documentation are on GitHub. Thank you for watching.
+
