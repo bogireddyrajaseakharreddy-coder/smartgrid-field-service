@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Technician" icon-name="standard:service_resource">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={busy}><lightning-spinner alternative-text="Working" size="small"></lightning-spinner></template>
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={data}>
+                <template lwc:if={notSmartGrid}><p>This work order is not a SmartGrid job.</p></template>
+                <template lwc:if={data.assignedTo}>
+                    <p>Assigned to <strong>{data.assignedTo}</strong>, {assignedStart}.</p>
+                </template>
+                <template lwc:if={triageFirst}><p class="slds-var-m-bottom_small">Confirm the triage below. Then you can assign a technician.</p></template>
+                <ol>
+                    <template for:each={top} for:item="c">
+                        <li key={c.resourceId} class="slds-var-p-vertical_small slds-border_bottom">
+                            <div class="slds-grid slds-grid_align-spread slds-wrap">
+                                <div>
+                                    <strong>{c.rank}. {c.name}</strong><span class="slds-badge slds-var-m-left_x-small">{c.score}/100</span>
+                                    <p class="slds-text-body_small">Can start {c.startText}</p>
+                                </div>
+                                <template lwc:if={data.canAssign}>
+                                    <lightning-button data-id={c.resourceId} data-rank={c.rank} variant={c.variant} label="Assign" onclick={assign}></lightning-button>
+                                </template>
+                            </div>
+                            <ul class="slds-list_dotted"><template for:each={c.reasons} for:item="r"><li key={r}>{r}</li></template></ul>
+                        </li>
+                    </template>
+                </ol>
+                <template lwc:if={noneEligible}><p>No technician has the skill this job needs. Check skills and certifications.</p></template>
+                <template lwc:if={others.length}>
+                    <details class="slds-var-m-top_small"><summary>{othersLabel}</summary>
+                        <ul class="slds-list_dotted"><template for:each={others} for:item="o"><li key={o.resourceId}>{o.name}: {o.why}</li></template></ul>
+                    </details>
+                </template>
+                <template lwc:if={needsReason}>
+                    <div class="slds-box slds-var-m-top_small">
+                        <lightning-textarea label="Why not the top recommendation?" max-length="255" value={reason} onchange={setReason} required></lightning-textarea>
+                        <lightning-button class="slds-var-m-top_x-small" variant="brand" label="Assign with this reason" onclick={assignWithReason}></lightning-button>
+                    </div>
+                </template>
+                <div class="slds-var-m-top_medium">
+                    <template lwc:if={canDispatch}><lightning-button variant="brand" label="Dispatch" data-action="dispatch" onclick={change}></lightning-button></template>
+                    <template lwc:if={canClose}><lightning-button variant="brand" label="Close job" data-action="close" onclick={change}></lightning-button></template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

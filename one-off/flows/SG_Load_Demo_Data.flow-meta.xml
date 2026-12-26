@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Load_Data</name><label>Load Data</label><locationX>176</locationX><locationY>300</locationY>
+        <actionName>SG_DemoData</actionName><actionType>apex</actionType><flowTransactionModel>CurrentTransaction</flowTransactionModel><nameSegment>SG_DemoData</nameSegment>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <description>Runs once to load the made-up SmartGrid demo data. Does nothing if the data is already there.</description>
+    <interviewLabel>SG Load Demo Data {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SG Load Demo Data</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX><locationY>0</locationY>
+        <connector><targetReference>Load_Data</targetReference></connector>
+        <schedule><frequency>Once</frequency><startDate>2026-12-26</startDate><startTime>17:40:00.000Z</startTime></schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

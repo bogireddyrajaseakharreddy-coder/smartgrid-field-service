@@ -1,0 +1,4 @@
+.page { max-width: 40rem; margin: 0 auto; }
+.job { display: block; width: 100%; text-align: left; cursor: pointer; font: inherit; }
+.job:focus-visible { outline: 2px solid #0176d3; outline-offset: 2px; }
+.notes { --slds-c-textarea-sizing-min-height: 8rem; }

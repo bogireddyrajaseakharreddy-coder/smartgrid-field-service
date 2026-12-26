@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Job timeline" icon-name="standard:timeslot">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh timeline" onclick={load}></lightning-button-icon>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <ol>
+                <template for:each={items} for:item="i">
+                    <li key={i.id} class="slds-media slds-var-p-vertical_x-small">
+                        <div class="slds-media__figure"><lightning-icon icon-name={i.icon} size="small"></lightning-icon></div>
+                        <div class="slds-media__body"><strong>{i.title}</strong><p class="slds-text-body_small">{i.detail}</p><p class="slds-text-body_small slds-text-color_weak">{i.time}</p></div>
+                    </li>
+                </template>
+            </ol>
+        </div>
+    </lightning-card>
+</template>

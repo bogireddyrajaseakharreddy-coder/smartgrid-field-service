@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Asset health" icon-name="standard:metrics">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh asset health" onclick={load}></lightning-button-icon>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={loading}><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></template>
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={health}>
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <span class="score">{health.Risk_Score__c}</span>
+                    <span class="slds-var-m-left_small">
+                        <span class={badgeClass}>{health.Health_Status__c}</span>
+                        <span class="slds-show slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small">Risk score out of 100</span>
+                    </span>
+                </div>
+                <p class="slds-var-m-top_small">{health.Reason__c}</p>
+                <dl class="slds-var-m-top_small">
+                    <dt class="slds-text-title">Failure window</dt><dd class="slds-var-m-bottom_x-small">{health.Predicted_Failure_Window__c}</dd>
+                    <dt class="slds-text-title">Last reading</dt><dd class="slds-var-m-bottom_x-small">{lastReading} ({health.Data_Status__c})</dd>
+                    <dt class="slds-text-title">Calculated by</dt><dd>{health.Rule_Version__c}</dd>
+                </dl>
+            </template>
+            <template lwc:if={empty}><p>No score yet. It appears after this asset sends its first valid reading.</p></template>
+        </div>
+    </lightning-card>
+</template>

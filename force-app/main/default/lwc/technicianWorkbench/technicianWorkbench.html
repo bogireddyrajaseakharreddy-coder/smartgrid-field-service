@@ -1,0 +1,55 @@
+<template>
+    <div class="page">
+        <h1 class="slds-text-heading_medium slds-var-m-bottom_small">{heading}</h1>
+        <template lwc:if={busy}><lightning-spinner alternative-text="Loading"></lightning-spinner></template>
+        <template lwc:if={error}><div class="slds-box slds-theme_error" role="alert">{error}</div></template>
+        <template lwc:if={showPicker}>
+            <lightning-combobox class="slds-var-m-bottom_small" label="View as technician" options={technicianOptions} value={bench.resourceId} onchange={pickTechnician}></lightning-combobox>
+        </template>
+        <template lwc:if={job}>
+            <lightning-button variant="base" icon-name="utility:back" label="All my jobs" onclick={back}></lightning-button>
+            <section class="slds-box slds-theme_default slds-var-m-top_small">
+                <h2 class="slds-text-heading_small">{job.subject}</h2>
+                <p><span class={job.badgeClass}>{job.priority}</span><span class="slds-badge slds-var-m-left_x-small">{job.status}</span></p>
+                <dl class="slds-var-m-top_small">
+                    <dt class="slds-text-title">Asset</dt><dd>{job.assetName}, serial {job.serialNumber}</dd>
+                    <dt class="slds-text-title">Site</dt><dd>{job.site} <template lwc:if={job.mapUrl}><a href={job.mapUrl} target="_blank" rel="noopener noreferrer">Navigate</a></template></dd>
+                    <dt class="slds-text-title">Visit</dt><dd>{job.visit}</dd>
+                    <dt class="slds-text-title">Fault</dt><dd>{job.faultType}. {job.description}</dd>
+                </dl>
+            </section>
+            <template lwc:if={canStart}>
+                <section class="slds-box slds-theme_default slds-var-m-top_small">
+                    <lightning-checkbox-group label="Safety checks (all required)" options={safetyOptions} value={checked} onchange={setChecked}></lightning-checkbox-group>
+                    <p class="slds-text-body_small slds-var-m-vertical_small">These checks do not replace the approved site procedure.</p>
+                    <lightning-button variant="brand" label="Start work" onclick={start} disabled={cannotStart} stretch></lightning-button>
+                </section>
+            </template>
+            <template lwc:if={waiting}><p class="slds-box slds-theme_default slds-var-m-top_small">You can start once the dispatcher has dispatched this job.</p></template>
+            <template lwc:if={inProgress}>
+                <section class="slds-box slds-theme_default slds-var-m-top_small">
+                    <lightning-textarea class="notes" label="Work done and findings" value={notes} onchange={setNotes} onblur={saveDraftNotes}></lightning-textarea>
+                    <template lwc:if={canDictate}><lightning-button class="slds-var-m-top_x-small" icon-name="utility:unmuted" label={dictateLabel} onclick={dictate}></lightning-button></template>
+                    <lightning-file-upload class="slds-var-m-top_small" label="Photos" record-id={job.workOrderId} accept={photoTypes} onuploadfinished={uploaded} multiple></lightning-file-upload>
+                </section>
+                <div class="slds-var-m-top_small"><c-parts-availability record-id={job.workOrderId}></c-parts-availability></div>
+                <div class="slds-var-m-top_small"><c-ai-recommendation-review record-id={job.workOrderId} notes={notes} ondecided={decided}></c-ai-recommendation-review></div>
+                <section class="slds-box slds-theme_default slds-var-m-top_small">
+                    <lightning-input type="number" min="0" label="Minutes spent on admin for this job" value={minutes} onchange={setMinutes}></lightning-input>
+                    <lightning-button class="slds-var-m-top_small" variant="brand" label="Complete job" onclick={complete} disabled={busy} stretch></lightning-button>
+                </section>
+            </template>
+        </template>
+        <template lwc:else>
+            <template lwc:if={noJobs}><p class="slds-box slds-theme_default">No jobs are assigned.</p></template>
+            <template for:each={jobs} for:item="j">
+                <button key={j.workOrderId} class="job slds-box slds-theme_default slds-var-m-bottom_small" data-id={j.workOrderId} onclick={openJob}>
+                    <strong>{j.subject}</strong>
+                    <span class="slds-show">{j.assetName}, {j.site}</span>
+                    <span class="slds-show">{j.visit}</span>
+                    <span class={j.badgeClass}>{j.priority}</span><span class="slds-badge slds-var-m-left_x-small">{j.status}</span>
+                </button>
+            </template>
+        </template>
+    </div>
+</template>

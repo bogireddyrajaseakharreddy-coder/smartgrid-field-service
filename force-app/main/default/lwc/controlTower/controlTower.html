@@ -1,0 +1,92 @@
+<template>
+    <div class="slds-grid slds-grid_align-spread slds-wrap slds-var-m-bottom_small">
+        <h1 class="slds-text-heading_medium">Operations control tower</h1>
+        <div>
+            <lightning-button label="New service request" onclick={openRequest}></lightning-button>
+            <lightning-button class="slds-var-m-left_x-small" label="Simulate reading" onclick={openSimulator}></lightning-button>
+            <lightning-button class="slds-var-m-left_x-small" label="Refresh" icon-name="utility:refresh" onclick={load}></lightning-button>
+        </div>
+    </div>
+    <template lwc:if={busy}><lightning-spinner alternative-text="Loading"></lightning-spinner></template>
+    <template lwc:if={error}><div class="slds-box slds-theme_error" role="alert">{error}</div></template>
+    <template lwc:if={noData}>
+        <div class="slds-box slds-theme_default slds-text-align_center">
+            <p class="slds-var-m-bottom_small">There are no SmartGrid assets yet.</p>
+            <lightning-button variant="brand" label="Load demo data" onclick={loadDemo}></lightning-button>
+        </div>
+    </template>
+    <template lwc:if={ready}>
+        <dl class="kpis">
+            <template for:each={kpis} for:item="k">
+                <div key={k.label} class="slds-box slds-theme_default"><dt>{k.label}</dt><dd class="number">{k.value}</dd></div>
+            </template>
+        </dl>
+        <div class="slds-grid slds-gutters slds-wrap slds-var-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                <lightning-card title="Open jobs" icon-name="standard:work_order">
+                    <lightning-button slot="actions" label={viewLabel} onclick={toggleView}></lightning-button>
+                    <template lwc:if={showMap}><lightning-map map-markers={markers} zoom-level="9"></lightning-map></template>
+                    <template lwc:else>
+                        <div class="slds-var-p-horizontal_medium slds-scrollable_x">
+                            <template lwc:if={noJobs}><p>No open jobs.</p></template>
+                            <template lwc:else>
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                    <thead><tr><th scope="col">Job</th><th scope="col">Asset</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">SLA due</th></tr></thead>
+                                    <tbody>
+                                        <template for:each={jobs} for:item="j">
+                                            <tr key={j.Id}>
+                                                <th scope="row"><a href={j.url}>{j.WorkOrderNumber}</a><p class="slds-text-body_small">{j.Fault_Type__c}</p><template lwc:if={j.Needs_Review__c}><p class="slds-text-body_small slds-text-color_error">Needs review: {j.Review_Note__c}</p></template></th>
+                                                <td>{j.assetName}</td><td><span class={j.badgeClass}>{j.Priority}</span></td><td>{j.Status}</td><td class={j.slaClass}>{j.sla}</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </template>
+                        </div>
+                    </template>
+                </lightning-card>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                <c-live-alert-panel onalert={alertArrived}></c-live-alert-panel>
+                <div class="slds-var-m-top_medium">
+                    <lightning-card title="Technician capacity" icon-name="standard:service_resource">
+                        <div class="slds-var-p-horizontal_medium">
+                            <p class="slds-text-body_small slds-var-m-bottom_x-small">Booked hours, next 7 days, against 37.5</p>
+                            <template for:each={technicians} for:item="t">
+                                <div key={t.id} class="slds-var-m-bottom_small">
+                                    <div class="slds-grid slds-grid_align-spread"><span>{t.name}</span><span>{t.label}</span></div>
+                                    <lightning-progress-bar value={t.bar} aria-label={t.name}></lightning-progress-bar>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template lwc:if={dialog}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="dialog-title" class="slds-modal slds-fade-in-open" onkeydown={dialogKey}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"><h2 id="dialog-title" class="slds-text-heading_medium">{dialogTitle}</h2></header>
+                <div class="slds-modal__content slds-var-p-around_medium">
+                    <lightning-combobox name="asset" label="Asset" options={assetOptions} value={form.asset} onchange={setField} required></lightning-combobox>
+                    <template lwc:if={isRequest}>
+                        <lightning-input name="subject" label="What is wrong?" max-length="255" value={form.subject} onchange={setField} required></lightning-input>
+                        <lightning-textarea name="details" label="Details from the customer" value={form.details} onchange={setField}></lightning-textarea>
+                        <lightning-combobox name="priority" label="Priority" options={priorityOptions} value={form.priority} onchange={setField} required></lightning-combobox>
+                    </template>
+                    <template lwc:else>
+                        <p class="slds-var-m-vertical_small">This stores a made-up reading, the same way a sensor would. A high value raises an alert and creates a job.</p>
+                        <lightning-combobox name="metric" label="Metric" options={metricOptions} value={form.metric} onchange={setField} required></lightning-combobox>
+                        <lightning-input name="value" type="number" step="0.1" label="Value" value={form.value} onchange={setField} required></lightning-input>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeDialog}></lightning-button>
+                    <lightning-button class="slds-var-m-left_x-small" variant="brand" label={dialogAction} onclick={submitDialog} disabled={busy}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>

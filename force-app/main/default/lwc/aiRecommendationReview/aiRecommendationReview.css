@@ -1,0 +1,4 @@
+/* The dashed edge separates suggestions from verified record data. */
+.suggestion { border: 1px dashed #706e6b; border-radius: 0.25rem; background: #faf9f7; color: #181818; }
+.pre { white-space: pre-wrap; }
+.tall { --slds-c-textarea-sizing-min-height: 8rem; }

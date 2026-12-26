@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>SG_Approval_Required</fullName><active>true</active><errorConditionFormula>AND(SmartGrid_Job__c, ISPICKVAL(Status, "Scheduled"), ISBLANK(Approved_By__c))</errorConditionFormula><errorDisplayField>Status</errorDisplayField><errorMessage>A dispatcher must approve the assignment before this job can be scheduled.</errorMessage></ValidationRule>

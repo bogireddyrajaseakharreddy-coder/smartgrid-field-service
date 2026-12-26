@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title={title} icon-name="standard:bot">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh suggestions" onclick={load}></lightning-button-icon>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={busy}><lightning-spinner alternative-text="Working" size="small"></lightning-spinner></template>
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={recordId}>
+                <lightning-button-group>
+                    <lightning-button label="Suggest checks" data-task="Diagnostic Checks" onclick={request}></lightning-button>
+                    <lightning-button label="Draft summary" data-task="Job Summary" onclick={request}></lightning-button>
+                    <lightning-button label="Draft customer update" data-task="Customer Update" onclick={request}></lightning-button>
+                    <lightning-button label="Check photo" data-task="Visual Inspection" onclick={request}></lightning-button>
+                </lightning-button-group>
+            </template>
+            <template lwc:if={empty}><p class="slds-var-m-top_small">Nothing to review.</p></template>
+            <template for:each={items} for:item="r">
+                <article key={r.Id} class="suggestion slds-var-m-top_small slds-var-p-around_small">
+                    <div class="slds-grid slds-grid_align-spread slds-wrap">
+                        <h3><strong>{r.Recommendation_Type__c}</strong><span class="slds-badge slds-var-m-left_x-small">{r.Status__c}</span></h3>
+                        <span class="slds-text-body_small">{r.source}</span>
+                    </div>
+                    <template lwc:if={r.job}><p class="slds-text-body_small"><a href={r.url}>{r.job}</a></p></template>
+                    <template lwc:if={r.editable}>
+                        <lightning-textarea class="tall" data-id={r.Id} data-field="text" label="Suggested text (you can edit it)" value={r.text} onchange={edit}></lightning-textarea>
+                    </template>
+                    <template lwc:else><p class="pre slds-var-m-top_x-small">{r.Recommendation__c}</p></template>
+                    <p class="slds-text-body_small slds-var-m-top_x-small">{r.Explanation__c}</p>
+                    <template lwc:if={r.Evidence__c}>
+                        <details class="slds-text-body_small"><summary>Evidence used</summary><p class="pre">{r.Evidence__c}</p></details>
+                    </template>
+                    <template lwc:if={r.pending}>
+                        <template lwc:if={r.isTriage}>
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <lightning-combobox class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2" data-id={r.Id} data-field="faultType" label="Fault type" value={r.faultType} options={faultOptions} onchange={edit}></lightning-combobox>
+                                <lightning-combobox class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2" data-id={r.Id} data-field="priority" label="Priority" value={r.priority} options={priorityOptions} onchange={edit}></lightning-combobox>
+                            </div>
+                        </template>
+                        <lightning-input class="slds-var-m-top_x-small" data-id={r.Id} data-field="reason" label="Reason (required to reject)" max-length="255" value={r.reason} onchange={edit}></lightning-input>
+                        <div class="slds-var-m-top_small">
+                            <lightning-button variant="brand" data-id={r.Id} data-approve="yes" label="Approve" onclick={decide}></lightning-button>
+                            <lightning-button class="slds-var-m-left_x-small" data-id={r.Id} data-approve="no" label={r.rejectLabel} onclick={decide}></lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:else><p class="slds-text-body_small slds-text-color_weak slds-var-m-top_x-small">{r.decided}</p></template>
+                </article>
+            </template>
+        </div>
+    </lightning-card>
+</template>

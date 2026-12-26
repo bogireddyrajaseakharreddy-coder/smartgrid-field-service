@@ -1,0 +1,7 @@
+.sf/
+.sfdx/
+node_modules/
+__pycache__/
+.DS_Store
+_backup/
+interview-notes.md

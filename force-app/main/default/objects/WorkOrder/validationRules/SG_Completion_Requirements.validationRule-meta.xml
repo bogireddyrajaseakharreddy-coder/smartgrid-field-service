@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>SG_Completion_Requirements</fullName><active>true</active><errorConditionFormula>AND(SmartGrid_Job__c, ISCHANGED(Status), ISPICKVAL(Status, "Completed"), OR(LEN(Completion_Notes__c) = 0, NOT(Safety_Checklist_Complete__c)))</errorConditionFormula><errorDisplayField>Status</errorDisplayField><errorMessage>Add completion notes and finish the safety checklist before completing this job.</errorMessage></ValidationRule>

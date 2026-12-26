@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Data_Status__c</fullName><label>Data Status</label><formula>IF(ISBLANK(Last_Reading_At__c), "No data", IF(NOW() - Last_Reading_At__c &gt; 1, "Stale", "Current"))</formula><type>Text</type></CustomField>

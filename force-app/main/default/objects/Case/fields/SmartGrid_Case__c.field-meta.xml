@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>SmartGrid_Case__c</fullName><description>Marks cases handled by the SmartGrid Field Service app. Its flow ignores every other case.</description><inlineHelpText>Marks cases handled by the SmartGrid Field Service app. Its flow ignores every other case.</inlineHelpText><label>SmartGrid Case</label><defaultValue>false</defaultValue><type>Checkbox</type></CustomField>

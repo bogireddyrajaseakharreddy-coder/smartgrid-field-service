@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Predicted_Failure_Window__c</fullName><description>Illustrative estimate from the risk band. Not validated against real failures.</description><inlineHelpText>Illustrative estimate from the risk band. Not validated against real failures.</inlineHelpText><label>Predicted Failure Window</label><length>80</length><type>Text</type></CustomField>

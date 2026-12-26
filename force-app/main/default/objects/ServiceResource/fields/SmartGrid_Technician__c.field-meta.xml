@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>SmartGrid_Technician__c</fullName><description>Only these technicians are considered for SmartGrid jobs.</description><inlineHelpText>Only these technicians are considered for SmartGrid jobs.</inlineHelpText><label>SmartGrid Technician</label><defaultValue>false</defaultValue><type>Checkbox</type></CustomField>

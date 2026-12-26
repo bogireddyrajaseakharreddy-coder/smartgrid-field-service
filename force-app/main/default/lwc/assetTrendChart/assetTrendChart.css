@@ -1,0 +1,7 @@
+svg { width: 100%; height: auto; }
+.series { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-linejoin: round; }
+.dot { fill: #2a78d6; stroke: #fff; stroke-width: 2; }
+.hit { fill: transparent; }
+.limit { stroke: #898781; stroke-width: 1; stroke-dasharray: 4 4; }
+.axis { stroke: #c3c2b7; stroke-width: 1; }
+.ink { fill: #52514e; font-size: 12px; }

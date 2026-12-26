@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><label>Overheating</label><protected>false</protected><values><field>Keywords__c</field><value xsi:type="xsd:string">overheat,hot,temperature,heat,thermal,burning</value></values><values><field>Skill__c</field><value xsi:type="xsd:string">Transformer_Maintenance</value></values><values><field>Min_Skill_Level__c</field><value xsi:type="xsd:double">3.0</value></values><values><field>Checks__c</field><value xsi:type="xsd:string">Compare the local temperature gauge with the sensor reading
+Check cooling fans and radiators for blockage or failure
+Review load on the asset over the last 24 hours
+Take a thermal image of bushings and connections
+Check the oil level indicator</value></values><values><field>Part_Codes__c</field><value xsi:type="xsd:string">SG-FAN-01:1;SG-OIL-20:2</value></values><values><field>Estimated_Hours__c</field><value xsi:type="xsd:double">3.0</value></values></CustomMetadata>

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Reserved_From__c</fullName><description>ID of the stock record the parts are reserved from.</description><inlineHelpText>ID of the stock record the parts are reserved from.</inlineHelpText><label>Reserved From</label><length>18</length><type>Text</type></CustomField>

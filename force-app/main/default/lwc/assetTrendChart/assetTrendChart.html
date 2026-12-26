@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Sensor trends" icon-name="standard:chart">
+        <div slot="actions">
+            <lightning-button label={toggleLabel} onclick={toggleTable}></lightning-button>
+            <lightning-button-icon class="slds-var-m-left_x-small" icon-name="utility:refresh" alternative-text="Refresh readings" onclick={load}></lightning-button-icon>
+        </div>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={empty}><p>No readings yet for this asset.</p></template>
+            <template for:each={charts} for:item="c">
+                <section key={c.metric} class="slds-var-m-bottom_medium">
+                    <h3 class="slds-text-title_bold">{c.title}</h3>
+                    <template lwc:if={showTable}>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead><tr><th scope="col">Time</th><th scope="col">Value</th><th scope="col">Quality</th></tr></thead>
+                            <tbody>
+                                <template for:each={c.rows} for:item="r"><tr key={r.key}><td>{r.time}</td><td>{r.value}</td><td>{r.quality}</td></tr></template>
+                            </tbody>
+                        </table>
+                    </template>
+                    <template lwc:else>
+                        <svg viewBox="0 0 600 180" role="img" aria-label={c.summary}>
+                            <template for:each={c.lines} for:item="l">
+                                <g key={l.name}>
+                                    <line x1="44" x2="500" y1={l.y} y2={l.y} class="limit"></line>
+                                    <text x="506" y={l.labelY} class="ink">{l.label}</text>
+                                </g>
+                            </template>
+                            <line x1="44" x2="500" y1="150" y2="150" class="axis"></line>
+                            <text x="38" y="154" text-anchor="end" class="ink">{c.min}</text>
+                            <text x="38" y="18" text-anchor="end" class="ink">{c.max}</text>
+                            <text x="44" y="170" class="ink">{c.from}</text>
+                            <text x="500" y="170" text-anchor="end" class="ink">{c.to}</text>
+                            <polyline points={c.path} class="series"></polyline>
+                            <template for:each={c.dots} for:item="d">
+                                <g key={d.key}>
+                                    <circle cx={d.x} cy={d.y} r="4" class="dot"></circle>
+                                    <circle cx={d.x} cy={d.y} r="12" class="hit"><title>{d.tip}</title></circle>
+                                </g>
+                            </template>
+                        </svg>
+                    </template>
+                </section>
+            </template>
+        </div>
+    </lightning-card>
+</template>

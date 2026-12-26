@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>AI_Mode__c</fullName><description>Rules (default, no cost) or External (calls the SG_AI named credential).</description><inlineHelpText>Rules (default, no cost) or External (calls the SG_AI named credential).</inlineHelpText><fieldManageability>DeveloperControlled</fieldManageability><label>AI Mode</label><length>20</length><type>Text</type></CustomField>

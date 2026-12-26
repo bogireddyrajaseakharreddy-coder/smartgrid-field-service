@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>SmartGrid_Job__c</fullName><description>Turns on the SmartGrid lifecycle rules. Other work orders are not affected.</description><inlineHelpText>Turns on the SmartGrid lifecycle rules. Other work orders are not affected.</inlineHelpText><label>SmartGrid Job</label><defaultValue>false</defaultValue><type>Checkbox</type></CustomField>

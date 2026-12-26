@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Parts" icon-name="standard:product_item">
+        <template lwc:if={canReserve}><lightning-button slot="actions" label="Reserve parts" onclick={reserve} disabled={busy}></lightning-button></template>
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={empty}><p>This job needs no parts.</p></template>
+            <template lwc:if={lines.length}>
+                <div class="slds-scrollable_x">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Required</th><th scope="col">Free</th><th scope="col">Reserved here</th><th scope="col">Reserved for others</th></tr></thead>
+                        <tbody>
+                            <template for:each={lines} for:item="l">
+                                <tr key={l.id}><th scope="row">{l.partName}<br /><span class="slds-text-body_small">{l.code}, {l.warehouse}</span></th><td><span class={l.badgeClass}>{l.status}</span></td><td>{l.required}</td><td>{l.available}</td><td>{l.reservedHere}</td><td>{l.reservedForOthers}</td></tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,28 @@
+<template>
+    <div class="slds-grid slds-grid_align-spread slds-wrap slds-var-m-bottom_small">
+        <div><h1 class="slds-text-heading_medium">Management dashboard</h1><p>SmartGrid jobs created in the last 90 days. Only measured values are shown.</p></div>
+        <lightning-button label="Refresh" icon-name="utility:refresh" onclick={load}></lightning-button>
+    </div>
+    <template lwc:if={error}><div class="slds-box slds-theme_error" role="alert">{error}</div></template>
+    <template lwc:if={data}>
+        <dl class="kpis">
+            <template for:each={kpis} for:item="k">
+                <div key={k.label} class="slds-box slds-theme_default"><dt>{k.label}</dt><dd class="number">{k.value}</dd><dd class="slds-text-body_small slds-text-color_weak">{k.note}</dd></div>
+            </template>
+        </dl>
+        <div class="slds-var-m-top_medium">
+            <lightning-card title="How people handled AI suggestions" icon-name="standard:bot">
+                <div class="slds-var-p-horizontal_medium slds-scrollable_x">
+                    <template lwc:if={noTasks}><p>No suggestions yet.</p></template>
+                    <template lwc:else>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead><tr><th scope="col">Task</th><th scope="col">Suggested</th><th scope="col">Approved</th><th scope="col">Edited</th><th scope="col">Rejected</th><th scope="col">Waiting</th><th scope="col">Accepted</th></tr></thead>
+                            <tbody><template for:each={tasks} for:item="t"><tr key={t.task}><th scope="row">{t.task}</th><td>{t.total}</td><td>{t.approved}</td><td>{t.edited}</td><td>{t.rejected}</td><td>{t.pending}</td><td>{t.accepted}</td></tr></template></tbody>
+                        </table>
+                    </template>
+                    <p class="slds-text-body_small slds-var-m-top_small">Accepted means approved or edited, out of the suggestions someone has decided on.</p>
+                </div>
+            </lightning-card>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Asset alerts" icon-name="standard:incident">
+        <span slot="actions" class="slds-text-body_small">{liveText}</span>
+        <div class="slds-var-p-horizontal_medium" aria-live="polite">
+            <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+            <template lwc:if={empty}><p>No open alerts.</p></template>
+            <ul>
+                <template for:each={alerts} for:item="a">
+                    <li key={a.Id} class="slds-var-p-vertical_small slds-border_bottom">
+                        <div class="slds-grid slds-grid_align-spread slds-wrap">
+                            <div><strong>{a.name}</strong><span class={a.badgeClass}>{a.label}</span></div>
+                            <lightning-button data-id={a.Id} label="Acknowledge" onclick={acknowledge}></lightning-button>
+                        </div>
+                        <p class="slds-var-m-top_xx-small">{a.Reason__c}</p>
+                        <p class="slds-text-body_small slds-text-color_weak">{a.time}</p>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </lightning-card>
+</template>
