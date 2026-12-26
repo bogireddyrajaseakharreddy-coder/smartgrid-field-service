@@ -25,7 +25,7 @@ SmartGrid Field Service is a working prototype for a made-up utilities company. 
 
 ## What it does
 
-| | |
+| Step | How it works |
 |---|---|
 | **Listens to sensors** | A secured REST endpoint checks each reading and safely ignores repeats. |
 | **Explains risk** | A score from 0 to 100, with the reason for every point. |
